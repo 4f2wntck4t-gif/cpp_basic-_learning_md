@@ -84,7 +84,22 @@ public:
     void show();
 };
 
-void Student::show(){//这里的Student::show()表示show这个函数是Student的成员函数。对比一下原来的void show();void Student:show()//其中的：：叫做域解析运算符。
+void Student::show(){//这里的Student::show()表示show这个函数是Student的成员函数。对比一下原来的void show();void Student:show()//其中的::叫做域解析运算符。
     cout << "学生" << endl;
 }
 
+构造函数与析构函数。可以理解为函数这个类的初始化和结束。
+注意，后创建的对象会先析构。创建对象 → 执行构造函数 → 才继续执行后面的语句。
+
+复制构造函数：
+两种写法：
+1.Student s2(s1);
+2.Student s2 = s1;
+注意s1与s2是两个不同的变量。只是初始时他们的值相同，后续说不定。
+
+注意区分
+Student s2 = s1;(这是创建新对象)
+s2 = s1;(这是在赋值)
+
+自己定义复制构造函数。
+Student(const Student& other)
