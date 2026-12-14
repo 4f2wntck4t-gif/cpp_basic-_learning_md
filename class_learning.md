@@ -104,3 +104,63 @@ s2 = s1;(这是在赋值)
 自己定义复制构造函数。
 Student(const Student& other)
 这个复制构造函数额目的是读取原对象的数据，创建新对象。不应该把原对象改掉，因此加上 const.
+
+类里面的静态函数与静态成员
+static 返回类型 函数名(参数列表)
+{
+    // 函数体
+}
+static int const;
+int Student::count = 0;
+eg.
+static void print(){
+    cout << "mode";
+    }
+main里调用：
+Student::print();
+
+类内声明或定义时写 static；类外定义时不写 static
+静态变量： static int count;
+int Studnet::count = 0;
+
+
+对于下列函数：
+class Circle
+{
+public:
+    Circle(int r, int value)
+        : radius(r), a(value)
+    {
+    }
+
+private:
+    int radius;
+    const int a;
+};
+
+注意radius和a都是private的
+但是a是常值，不能变，只能让a初始化。而不能写成a = value;
+
+常对象与常函数
+现在讲常成员函数，这里的关注点主要在于const。有了const那这个常成员函数不能修改这个类里面的所有数。
+void printName() const
+{
+    cout << name << endl;
+}
+现在定义常函数。
+const Student s("小明");
+常对象不能被修改，因此只能调用常函数
+eg: s.printName()可以调用。
+但是不能调用这种函数：（因为会修改内容）
+void changeName(const string& newName)
+{
+    name = newName;
+}
+
+现在讲友元函数和友元类。
+有元函数就是一个普通的函数
+在类中定义有元函数
+friend float fDist(Point& a, Point& b);  // 声明友元函数
+
+这样在定义fDist这个函数时就可以访问这个类里面的无论公有还是私有的。
+
