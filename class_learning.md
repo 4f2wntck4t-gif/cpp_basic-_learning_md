@@ -164,3 +164,28 @@ friend float fDist(Point& a, Point& b);  // 声明友元函数
 
 这样在定义fDist这个函数时就可以访问这个类里面的无论公有还是私有的。
 
+
+现在来学习重载运算符
+在class里面，当我们定义一个函数时，我们一般这样写
+int add(Student s){
+    return score + s.score;
+    }
+调用时 int sum = s1.add(s2);
+
+但是当我们重构运算符之后：
+int operator+(Student s){
+    return score + s.score;
+    }
+调用时 int sum = s1 + s2;
+其实这句话是对sum = s1.oprator + s2;的简写
+
+
+我们自己定义的类，也是一种数据结构，它和int，double是一个意思
+
+区分一下这两个：
+1.Complex operator+(Complex c)
+2.Complex operator+(Complex& c)
+（甚至2.和这个Complex operator+(Complex&)是一个意思）
+两者只差了一个&，表示引用
+&a = b;表示引用
+*p = &a;表示取地址
