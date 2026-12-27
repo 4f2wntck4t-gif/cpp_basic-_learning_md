@@ -189,3 +189,112 @@ int operator+(Student s){
 两者只差了一个&，表示引用
 &a = b;表示引用
 *p = &a;表示取地址
+
+定义一个友元函数
+友元可以访问私有成员，但是它不能改变类里面的函数值
+class Student {
+private:
+    int score;
+
+public:
+    friend void show(Student s);
+};
+
+void show(Student s) {
+    cout << s.score;
+}
+
+
+继承与派生
+继承方式有三类
+public,private,protected;
+继承的基本写法:
+class Dog :public Animal{
+};
+
+其中Dog是派生类（子类），Animal是基类（父类），public是继承方式
+子类都不能访问父类中的私有成员。
+派生类的同名覆盖:
+class TShape {
+public:
+    void Draw() {
+        cout << "This is TShape::Draw()" << endl;
+    }
+};
+
+class TEllipse : public TShape {
+public:
+    void Draw() {
+        cout << "Draw an ellipse" << endl;
+    }
+};
+在下面这段代码里：
+TEllipse e;
+e.Draw();//输出的是"Draw an ellipse" 
+e.Tshape::Draw();//输出的是"This is TShape::Draw()"
+
+1. 派生类可以定义与基类同名的成员函数，这叫同名覆盖。
+2. 派生类对象调用同名函数，默认调用派生类版本。
+3. 使用 对象名.基类名::函数名() 可以明确调用基类版本。
+4. 基类指针调用非虚函数时，根据指针的静态类型决定调用哪个函数。
+5. virtual 虚函数将在第十章学习，不要和普通同名覆盖混淆。
+
+
+1. 构造函数的执行顺序
+基类 → 内嵌对象成员 → 派生类构造函数体。
+2. 派生类构造函数的基本格式
+派生类名(参数) : 基类名(参数), 成员名(初值) {
+    // 函数体
+}
+
+
+3. 注意事项
+- 未显式指定基类构造函数时，编译器尝试调用基类的默认构造函数。
+- 如果基类没有默认构造函数，必须通过初始化列表指定合适的构造函数。
+- 多个基类按照继承声明顺序构造。
+- 多个成员对象按照成员声明顺序构造。
+- 初始化列表的书写顺序不决定实际构造顺序。
+
+- 析构顺序：派生类 → 内嵌对象成员（逆序）→ 基类（逆序）。
+- 析构顺序与构造顺序相反。
+- 基类的析构函数会被自动调用，无需手动调用。
+- 派生类可以不显式定义析构函数。
+- 若使用裸指针管理 new 申请的内存，需要正确释放。
+- 同一作用域中的局部对象，先构造的后析构。
+考试口诀：先父后子构造，先子后父析构，先建后拆
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+
+public:
+    Person(string n) : name(n) {}
+
+    void show() {
+        cout << name << endl;
+    }
+};
+
+class Student : public Person {
+private:
+    int score;
+
+public:
+    Student(string n, int s) : Person(n) {
+        score = s;
+    }
+
+    void show() {
+        cout << name << " " << score << endl;
+    }
+};
+
+int main() {
+    Student s("Tom", 95);
+    s.show();
+    return 0;
+}
